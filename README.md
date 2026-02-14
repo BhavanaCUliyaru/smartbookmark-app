@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+A full-stack Smart Bookmark application built using Next.js and Supabase.
 
-First, run the development server:
+This app allows users to securely log in using Google and manage their personal bookmarks with real-time updates.
 
-```bash
+---
+
+##  Live Demo
+
+https://your-vercel-url.vercel.app  
+
+(Replace this with your actual Vercel deployment link after deploying.)
+
+---
+
+##  Features
+
+- Google OAuth Login (Supabase Auth)
+- Add new bookmarks
+- Delete bookmarks
+- Private bookmarks per user (Row Level Security)
+- Real-time database updates
+- Clean and responsive UI
+
+---
+
+## Tech Stack
+
+- Next.js (App Router)
+- Supabase (Authentication + PostgreSQL + Realtime)
+- Tailwind CSS
+- TypeScript
+
+---
+
+##  Database Structure
+
+### Table: `bookmarks`
+
+| Column      | Type      | Description |
+|------------|-----------|------------|
+| id         | uuid      | Primary Key |
+| user_id    | uuid      | Authenticated user ID |
+| title      | text      | Bookmark title |
+| url        | text      | Bookmark link |
+| created_at | timestamp | Created time |
+
+---
+
+##  Security
+
+Row Level Security (RLS) is enabled to ensure:
+
+- Users can only view their own bookmarks
+- Users can only insert their own bookmarks
+- Users can only delete their own bookmarks
+
+---
+
+##  Authentication
+
+Google Sign-In is implemented using Supabase OAuth.
+
+Users are redirected to Google's account selection page during login.
+
+---
+
+##  Environment Variables
+
+Create a file named `.env.local` in the root directory and add:
+
+
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+You can find these values in:
+
+Supabase → Project Settings → API
+
+---
+
+## Installation (Run Locally)
+git clone https://github.com/your-username/smart-bookmark-app.git
+
+cd smart-bookmark-app
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+##  Challenges Faced
 
-## Learn More
+- Configuring Row Level Security (RLS) correctly
+- Enabling Realtime publication for the bookmarks table
+- Handling OAuth redirect URLs during development and deployment
 
-To learn more about Next.js, take a look at the following resources:
+These issues were resolved by properly configuring Supabase policies, enabling realtime settings, and setting correct redirect URLs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+##  Author
 
-## Deploy on Vercel
+Bhavana
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
