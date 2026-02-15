@@ -8,9 +8,7 @@ This app allows users to securely log in using Google and manage their personal 
 
 ##  Live Demo
 
-https://your-vercel-url.vercel.app  
-
-(Replace this with your actual Vercel deployment link after deploying.)
+https://smartbookmark-cy5f5z17z-bhavanaculiyarus-projects.vercel.app/
 
 ---
 
@@ -102,7 +100,7 @@ These issues were resolved by properly configuring Supabase policies, enabling r
 
 ##  Author
 
-Bhavana
+Bhavana C Uliyar
 
 
 
